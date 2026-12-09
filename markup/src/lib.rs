@@ -502,30 +502,34 @@ fn lexical_yaml(source: &str) -> Result<(), String> {
             return Err(fail("lexical node budget exceeded"));
         }
         match token.token_type() {
-            TokenType::Alias(_)
-            | TokenType::Anchor(_)
-            | TokenType::Tag(..)
-            | TokenType::TagDirective(..) => {
+            TokenType::Alias { .. }
+            | TokenType::Anchor { .. }
+            | TokenType::Tag { .. }
+            | TokenType::TagDirective { .. } => {
                 return Err(fail("aliases, anchors and tags are forbidden"));
             }
-            TokenType::Scalar(ScalarStyle::Plain, text) if key && text == "<<" => {
+            TokenType::Scalar { style, value, .. }
+                if key && matches!(style, ScalarStyle::Plain { .. }) && value.as_ref() == "<<" =>
+            {
                 return Err(fail("merge keys are forbidden"));
             }
-            TokenType::BlockMappingStart
-            | TokenType::BlockSequenceStart
-            | TokenType::FlowMappingStart
-            | TokenType::FlowSequenceStart => {
+            TokenType::BlockMappingStart { .. }
+            | TokenType::BlockSequenceStart { .. }
+            | TokenType::FlowMappingStart { .. }
+            | TokenType::FlowSequenceStart { .. } => {
                 depth += 1;
                 if depth > MAX_DEPTH {
                     return Err(fail("maximum depth 64 exceeded"));
                 }
             }
-            TokenType::BlockEnd | TokenType::FlowMappingEnd | TokenType::FlowSequenceEnd => {
+            TokenType::BlockEnd { .. }
+            | TokenType::FlowMappingEnd { .. }
+            | TokenType::FlowSequenceEnd { .. } => {
                 depth = depth.saturating_sub(1);
             }
             _ => {}
         }
-        key = matches!(token.token_type(), TokenType::Key);
+        key = matches!(token.token_type(), TokenType::Key { .. });
     }
     Ok(())
 }

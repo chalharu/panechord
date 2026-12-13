@@ -99,7 +99,7 @@ quote = { version = "=1.0.47" }
 raw-window-handle = { version = "=0.6.2" }
 rfd = { version = "=0.18.0" }
 schemars = { version = "=1.2.3" }
-serde = { default-features = false, version = "=1.0.229" }
+serde = { default-features = false, version = "=1.0.230" }
 serde-saphyr = { version = "=3.0.0" }
 serde_json = { version = "=1.0.157" }
 serde_path_to_error = { version = "=0.1.20" }

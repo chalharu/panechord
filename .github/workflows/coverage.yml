@@ -449,28 +449,30 @@ jobs:
           printf '%s\n' "$output"
           marker='^CONTRACT3 PASS slider closed capacity conversion readonly '
           marker="${marker}hidden disabled normalized-display$"
-          grep -q "$marker" <<< "$output"
-          grep -q '^MENUS3 PASS nested typed-argument parent-enablement$' <<< "$output"
-          grep -q '^DIALOG3 PASS readonly hidden-parent close-reopen$' <<< "$output"
-          grep -q '^TABS3 PASS top bottom left right selection retained$' <<< "$output"
-          grep -q '^CONTROLS3 PASS checkbox readonly radio slider combo image tab dialog$' <<< "$output"
+          printf '%s\n' "$output" | grep "$marker" >/dev/null
+          printf '%s\n' "$output" | grep '^MENUS3 PASS nested typed-argument parent-enablement$' >/dev/null
+          printf '%s\n' "$output" | grep '^DIALOG3 PASS readonly hidden-parent close-reopen$' >/dev/null
+          printf '%s\n' "$output" | grep '^TABS3 PASS top bottom left right selection retained$' >/dev/null
+          printf '%s\n' "$output" \
+            | grep '^CONTROLS3 PASS checkbox readonly radio slider combo image tab dialog$' >/dev/null
           output=$(timeout "$native_timeout" xvfb-run -a cargo llvm-cov run --no-report --locked \
             -p panechord-runtime --example scaling)
           printf '%s\n' "$output"
-          grep -q '^SCALING3 PASS: read clones=0, update clones=1, notification counts exact$' <<< "$output"
+          printf '%s\n' "$output" \
+            | grep '^SCALING3 PASS: read clones=0, update clones=1, notification counts exact$' >/dev/null
           output=$(timeout "$native_timeout" xvfb-run -a cargo llvm-cov run --no-report --locked \
             -p panechord-demo -- --smoke)
           printf '%s\n' "$output"
           marker='^PROTOTYPE2 PASS templates=item+content virtualization=1000 '
           marker="${marker}conversions=checked validation=async menu=dynamic saves=2 closed=true$"
-          grep -q "$marker" <<< "$output"
+          printf '%s\n' "$output" | grep "$marker" >/dev/null
           output=$(timeout "$native_timeout" xvfb-run -a cargo llvm-cov run --no-report --locked \
             -p panechord-library -- --smoke)
           printf '%s\n' "$output"
           marker='^LIBRARY3 gtk PASS native-events scan filter selection '
           marker="${marker}invalid-folder recovery rescan$"
-          grep -q "$marker" <<< "$output"
-          grep -q '^LIBRARY3 gtk PASS native-close model-closed$' <<< "$output"
+          printf '%s\n' "$output" | grep "$marker" >/dev/null
+          printf '%s\n' "$output" | grep '^LIBRARY3 gtk PASS native-close model-closed$' >/dev/null
           cargo llvm-cov report -p panechord-runtime -p panechord-demo -p panechord-gtk -p panechord-library \
             --lcov --output-path coverage/raw-examples-gtk.info
           rm -rf target/llvm-cov-target
@@ -485,36 +487,37 @@ jobs:
           printf '%s\n' "$output"
           marker='^CONTRACT3 PASS slider closed capacity conversion readonly '
           marker="${marker}hidden disabled normalized-display$"
-          grep -q "$marker" <<< "$output"
-          grep -q '^MENUS3 PASS nested typed-argument parent-enablement$' <<< "$output"
-          grep -q '^DIALOG3 PASS readonly hidden-parent close-reopen$' <<< "$output"
-          grep -q '^TABS3 PASS top bottom left right selection retained$' <<< "$output"
-          grep -q '^CONTROLS3 PASS checkbox readonly radio slider combo image tab dialog$' <<< "$output"
+          printf '%s\n' "$output" | grep "$marker" >/dev/null
+          printf '%s\n' "$output" | grep '^MENUS3 PASS nested typed-argument parent-enablement$' >/dev/null
+          printf '%s\n' "$output" | grep '^DIALOG3 PASS readonly hidden-parent close-reopen$' >/dev/null
+          printf '%s\n' "$output" | grep '^TABS3 PASS top bottom left right selection retained$' >/dev/null
+          printf '%s\n' "$output" \
+            | grep '^CONTROLS3 PASS checkbox readonly radio slider combo image tab dialog$' >/dev/null
           output=$(timeout "$native_timeout" xvfb-run -a cargo llvm-cov run --no-report --locked \
             -p panechord-demo --no-default-features --features backend-tao \
             -- --smoke)
           printf '%s\n' "$output"
           marker='^PROTOTYPE2 PASS templates=item+content virtualization=1000 '
           marker="${marker}conversions=checked validation=async menu=dynamic saves=2 closed=true$"
-          grep -q "$marker" <<< "$output"
+          printf '%s\n' "$output" | grep "$marker" >/dev/null
           output=$(timeout "$native_timeout" xvfb-run -a cargo llvm-cov run --no-report --locked \
             -p panechord-library --no-default-features --features backend-tao \
             -- --smoke)
           printf '%s\n' "$output"
           marker='^LIBRARY3 tao PASS native-events scan filter selection '
           marker="${marker}invalid-folder recovery rescan$"
-          grep -q "$marker" <<< "$output"
-          grep -q '^LIBRARY3 tao PASS native-close model-closed$' <<< "$output"
+          printf '%s\n' "$output" | grep "$marker" >/dev/null
+          printf '%s\n' "$output" | grep '^LIBRARY3 tao PASS native-close model-closed$' >/dev/null
           output=$(timeout "$native_timeout" xvfb-run -a cargo llvm-cov run --no-report --locked \
             -p panechord-tao --example native_smoke)
           printf '%s\n' "$output"
-          grep -q '^native-smoke: close callback OK' <<< "$output"
+          printf '%s\n' "$output" | grep '^native-smoke: close callback OK' >/dev/null
           output=$(timeout "$native_timeout" xvfb-run -a cargo llvm-cov run --no-report --locked \
             -p panechord-tao --example multiwindow)
           printf '%s\n' "$output"
           marker='^TAO3 PASS multiwindow drawn shared-store primary-close reopen '
           marker="${marker}foreign-and-closed-rejected veto-drain-close recoverable-auxiliary-error-isolated$"
-          grep -q "$marker" <<< "$output"
+          printf '%s\n' "$output" | grep "$marker" >/dev/null
           cargo llvm-cov report -p panechord-tao -p panechord-demo -p panechord-library \
             --lcov --output-path coverage/raw-examples-tao.info
           rm -rf target/llvm-cov-target
@@ -837,7 +840,7 @@ jobs:
           mkdir -p target/swift-cov coverage
           output=$(cargo run --locked -p panechord-macos --example smoke)
           printf '%s\n' "$output"
-          grep -q '^MACOS3 PASS headless-smoke ' <<< "$output"
+          printf '%s\n' "$output" | grep '^MACOS3 PASS headless-smoke ' >/dev/null
           xcrun llvm-profdata merge -sparse target/swift-cov/*.profraw \
             -o target/swift-cov/swift.profdata
           # Newest bridge only: stale uninstrumented copies may linger

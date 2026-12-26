@@ -94,7 +94,7 @@ panechord-runtime = { path = "runtime" }
 panechord-surface-macos = { path = "surface-macos" }
 panechord-tao = { path = "tao" }
 proc-macro-crate = { version = "=3.5.0" }
-proc-macro2 = { version = "=1.0.107" }
+proc-macro2 = { version = "=1.0.109" }
 quote = { version = "=1.0.47" }
 raw-window-handle = { version = "=0.6.2" }
 rfd = { version = "=0.18.0" }
